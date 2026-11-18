@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "oberon",
+      "camelcase": "Oberon",
+      "title": "Oberon",
+      "scope": "source.oberon",
+      "file-types": ["Mod"],
+      "injection-regex": "^(oberon|o7)$",
+      "highlights": ["../languages/oberon/highlights.scm"]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Oberon-07 grammar for tree-sitter (the language of the compiler o7c)",
+    "authors": [{ "name": "Alexander Shiryaev" }],
+    "links": { "repository": "https://github.com/aixp/zed-o7" }
+  },
+  "bindings": { "c": false, "go": false, "node": false, "python": false, "rust": false, "swift": false }
+}

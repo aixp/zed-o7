@@ -1,0 +1,252 @@
+==================
+Assignments and calls
+==================
+MODULE M; BEGIN
+  x := 1; P; Out.Int(x, 0); a[i].f^ := p(T).g; ;
+END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (body
+      (statement_sequence
+        (assignment
+          (identifier)
+          (integer))
+        (procedure_call
+          (identifier))
+        (procedure_call
+          (call_expression
+            (field_access
+              (identifier)
+              (identifier))
+            (argument_list
+              (identifier)
+              (integer))))
+        (assignment
+          (dereference
+            (field_access
+              (index_expression
+                (identifier)
+                (identifier))
+              (identifier)))
+          (field_access
+            (call_expression
+              (identifier)
+              (argument_list
+                (identifier)))
+            (identifier)))))
+    (identifier)))
+
+==================
+Empty statement sequences
+==================
+MODULE M;
+PROCEDURE P; BEGIN END P;
+PROCEDURE Q; BEGIN ; ; END Q;
+BEGIN END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (procedure_declaration
+      (identifier)
+      (body)
+      (identifier))
+    (procedure_declaration
+      (identifier)
+      (body
+        (statement_sequence))
+      (identifier))
+    (body)
+    (identifier)))
+
+==================
+IF statement
+==================
+MODULE M; BEGIN
+  IF a THEN x := 1 ELSIF b THEN x := 2 ELSIF c THEN ELSE x := 3 END
+END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (body
+      (statement_sequence
+        (if_statement
+          (identifier)
+          (statement_sequence
+            (assignment
+              (identifier)
+              (integer)))
+          (elsif_clause
+            (identifier)
+            (statement_sequence
+              (assignment
+                (identifier)
+                (integer)))
+            (elsif_clause
+              (identifier)
+              (else_clause
+                (statement_sequence
+                  (assignment
+                    (identifier)
+                    (integer)))))))))
+    (identifier)))
+
+==================
+WHILE with ELSIF
+==================
+MODULE M; BEGIN
+  WHILE m > n DO m := m - n ELSIF n > m DO n := n - m END
+END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (body
+      (statement_sequence
+        (while_statement
+          (binary_expression
+            (identifier)
+            (identifier))
+          (statement_sequence
+            (assignment
+              (identifier)
+              (binary_expression
+                (identifier)
+                (identifier))))
+          (elsif_clause
+            (binary_expression
+              (identifier)
+              (identifier))
+            (statement_sequence
+              (assignment
+                (identifier)
+                (binary_expression
+                  (identifier)
+                  (identifier))))))))
+    (identifier)))
+
+==================
+REPEAT and FOR
+==================
+MODULE M; BEGIN
+  REPEAT INC(i) UNTIL i >= 10;
+  FOR i := 10 TO 0 BY -1 DO s := s + i END
+END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (body
+      (statement_sequence
+        (repeat_statement
+          (statement_sequence
+            (procedure_call
+              (call_expression
+                (identifier)
+                (argument_list
+                  (identifier)))))
+          (binary_expression
+            (identifier)
+            (integer)))
+        (for_statement
+          (identifier)
+          (integer)
+          (integer)
+          (unary_expression
+            (integer))
+          (statement_sequence
+            (assignment
+              (identifier)
+              (binary_expression
+                (identifier)
+                (identifier)))))))
+    (identifier)))
+
+==================
+CASE statement
+==================
+MODULE M; BEGIN
+  CASE c OF
+  | "a".."z", "A".."Z": k := 1
+  | 0X..1FX: k := 2
+  | 1..5: | | 6: k := 3
+  ELSE k := 0
+  END;
+  CASE p OF Circle: p.r := 1 | Square: p.s := 2 END
+END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (body
+      (statement_sequence
+        (case_statement
+          (identifier)
+          (case
+            (range
+              (string)
+              (string))
+            (range
+              (string)
+              (string))
+            (statement_sequence
+              (assignment
+                (identifier)
+                (integer))))
+          (case
+            (range
+              (char)
+              (char))
+            (statement_sequence
+              (assignment
+                (identifier)
+                (integer))))
+          (case
+            (range
+              (integer)
+              (integer)))
+          (case
+            (integer)
+            (statement_sequence
+              (assignment
+                (identifier)
+                (integer))))
+          (else_clause
+            (statement_sequence
+              (assignment
+                (identifier)
+                (integer)))))
+        (case_statement
+          (identifier)
+          (case
+            (identifier)
+            (statement_sequence
+              (assignment
+                (field_access
+                  (identifier)
+                  (identifier))
+                (integer))))
+          (case
+            (identifier)
+            (statement_sequence
+              (assignment
+                (field_access
+                  (identifier)
+                  (identifier))
+                (integer)))))))
+    (identifier)))

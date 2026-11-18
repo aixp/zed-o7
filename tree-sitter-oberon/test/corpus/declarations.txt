@@ -1,0 +1,254 @@
+==================
+Empty module
+==================
+MODULE M; END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (identifier)))
+
+==================
+Imports with alias
+==================
+MODULE M; IMPORT Out, S := SYSTEM; END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (import_list
+      (import
+        (identifier))
+      (import
+        (identifier)
+        (identifier)))
+    (identifier)))
+
+==================
+Declaration sections
+==================
+MODULE M;
+CONST N* = 10; S = "abc";
+TYPE T* = INTEGER; P = POINTER TO R;
+  R = RECORD (B.Base) x*, y: INTEGER; next: P END;
+VAR a, b*: ARRAY N, 2 OF CHAR;
+BEGIN a[0, 1] := "x" END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (const_section
+      (const_declaration
+        (identifier)
+        (export_mark)
+        (integer))
+      (const_declaration
+        (identifier)
+        (string)))
+    (type_section
+      (type_declaration
+        (identifier)
+        (export_mark)
+        (type_name
+          (identifier)))
+      (type_declaration
+        (identifier)
+        (pointer_type
+          (type_name
+            (identifier))))
+      (type_declaration
+        (identifier)
+        (record_type
+          (type_name
+            (identifier)
+            (identifier))
+          (field_list
+            (identifier)
+            (export_mark)
+            (identifier)
+            (type_name
+              (identifier)))
+          (field_list
+            (identifier)
+            (type_name
+              (identifier))))))
+    (var_section
+      (var_declaration
+        (identifier)
+        (identifier)
+        (export_mark)
+        (array_type
+          (identifier)
+          (integer)
+          (type_name
+            (identifier)))))
+    (body
+      (statement_sequence
+        (assignment
+          (index_expression
+            (identifier)
+            (integer)
+            (integer))
+          (string))))
+    (identifier)))
+
+==================
+Declarations in any order
+==================
+MODULE M; VAR x: INTEGER; CONST K = 1; END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (var_section
+      (var_declaration
+        (identifier)
+        (type_name
+          (identifier))))
+    (const_section
+      (const_declaration
+        (identifier)
+        (integer)))
+    (identifier)))
+
+==================
+Procedures
+==================
+MODULE M;
+PROCEDURE* Isr; BEGIN END Isr;
+PROCEDURE F*(VAR a: ARRAY OF ARRAY OF INTEGER; x, y: REAL): INTEGER;
+  VAR i: INTEGER;
+  PROCEDURE G; END G;
+BEGIN i := 0
+RETURN i + 1
+END F;
+PROCEDURE H(): BOOLEAN; RETURN TRUE END H;
+END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (procedure_declaration
+      (interrupt_mark)
+      (identifier)
+      (body)
+      (identifier))
+    (procedure_declaration
+      (identifier)
+      (export_mark)
+      (formal_parameters
+        (fp_section
+          (identifier)
+          (array_type
+            (array_type
+              (type_name
+                (identifier)))))
+        (fp_section
+          (identifier)
+          (identifier)
+          (type_name
+            (identifier))))
+      (type_name
+        (identifier))
+      (var_section
+        (var_declaration
+          (identifier)
+          (type_name
+            (identifier))))
+      (procedure_declaration
+        (identifier)
+        (identifier))
+      (body
+        (statement_sequence
+          (assignment
+            (identifier)
+            (integer))))
+      (return_statement
+        (binary_expression
+          (identifier)
+          (integer)))
+      (identifier))
+    (procedure_declaration
+      (identifier)
+      (formal_parameters)
+      (type_name
+        (identifier))
+      (return_statement
+        (boolean))
+      (identifier))
+    (identifier)))
+
+==================
+Procedure types
+==================
+MODULE M;
+TYPE Handler = PROCEDURE (x: INTEGER): BOOLEAN; Thunk = PROCEDURE;
+VAR h: PROCEDURE (VAR r: Rec);
+END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (type_section
+      (type_declaration
+        (identifier)
+        (procedure_type
+          (formal_parameters
+            (fp_section
+              (identifier)
+              (type_name
+                (identifier))))
+          (type_name
+            (identifier))))
+      (type_declaration
+        (identifier)
+        (procedure_type)))
+    (var_section
+      (var_declaration
+        (identifier)
+        (procedure_type
+          (formal_parameters
+            (fp_section
+              (identifier)
+              (type_name
+                (identifier)))))))
+    (identifier)))
+
+==================
+Records with empty field lists
+==================
+MODULE M; TYPE R = RECORD ; a: INTEGER; ; b: CHAR; END; E = RECORD END; END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (type_section
+      (type_declaration
+        (identifier)
+        (record_type
+          (field_list
+            (identifier)
+            (type_name
+              (identifier)))
+          (field_list
+            (identifier)
+            (type_name
+              (identifier)))))
+      (type_declaration
+        (identifier)
+        (record_type)))
+    (identifier)))

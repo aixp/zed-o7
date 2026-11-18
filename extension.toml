@@ -1,0 +1,20 @@
+id = "o7"
+name = "Oberon-07"
+version = "0.1.0"
+schema_version = 1
+authors = ["Alexander Shiryaev"]
+description = "Oberon-07 support: syntax highlighting, outline, indentation and the o7-language-server"
+repository = "https://github.com/aixp/zed-o7"
+
+# The grammar is in the subdirectory tree-sitter-oberon of this repository.
+# `rev` is a commit that contains the grammar: a change of the grammar needs
+# two commits (the grammar, then the new `rev`). For local work,
+# `repository = "file:///<path>/zed-oberon"` is permitted (do not commit it).
+[grammars.oberon]
+repository = "https://github.com/aixp/zed-o7"
+rev = "0000000000000000000000000000000000000000"
+path = "tree-sitter-oberon"
+
+[language_servers.o7-language-server]
+name = "o7-language-server"
+languages = ["Oberon"]

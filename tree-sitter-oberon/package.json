@@ -1,0 +1,11 @@
+{
+  "name": "tree-sitter-oberon",
+  "version": "0.1.0",
+  "description": "Oberon-07 grammar for tree-sitter (the language of the compiler o7c)",
+  "license": "MIT",
+  "private": true,
+  "repository": { "type": "git", "url": "https://github.com/aixp/zed-o7" },
+  "files": ["grammar.js", "tree-sitter.json", "src/**"],
+  "devDependencies": { "tree-sitter-cli": "0.25.10" },
+  "scripts": { "build": "tree-sitter generate --abi 14", "test": "tree-sitter test" }
+}

@@ -1,0 +1,22 @@
+name = "Oberon"
+grammar = "oberon"
+path_suffixes = ["Mod"]
+# Oberon has no line comments. Toggle Comment uses the block comment.
+block_comment = ["(* ", " *)"]
+tab_size = 2
+autoclose_before = ";:.,=}])"
+brackets = [
+  { start = "(", end = ")", close = true, newline = false, not_in = ["string", "comment"] },
+  { start = "[", end = "]", close = true, newline = false, not_in = ["string", "comment"] },
+  { start = "{", end = "}", close = true, newline = false, not_in = ["string", "comment"] },
+  { start = "(*", end = " *)", close = true, newline = false, not_in = ["string", "comment"] },
+  { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
+]
+# Fallback rules for text that does not parse yet (indents.scm handles
+# the complete text).
+increase_indent_pattern = "(\\b(THEN|DO|OF|BEGIN|REPEAT|RECORD|ELSE|CONST|TYPE|VAR|IMPORT)|^\\s*MODULE\\s+[A-Za-z][A-Za-z0-9]*\\s*;)\\s*$"
+decrease_indent_pattern = "^\\s*(END|ELSIF|ELSE|UNTIL|BEGIN)\\b"
+# A line that starts with `|` (the next case of CASE) aligns with CASE.
+decrease_indent_patterns = [
+  { pattern = "^\\s*\\|", valid_after = ["case"] },
+]

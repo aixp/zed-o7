@@ -1,0 +1,8 @@
+/target/
+/grammars/
+/extension.wasm
+*.wasm
+/tree-sitter-oberon/build/
+/tree-sitter-oberon/node_modules/
+/tree-sitter-oberon/*.so
+/tree-sitter-oberon/*.dylib

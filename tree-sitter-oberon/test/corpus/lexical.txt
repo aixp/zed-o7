@@ -1,0 +1,121 @@
+==================
+Nested comments
+==================
+MODULE M; (* outer (* inner *) still outer *) END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (comment)
+    (identifier)))
+
+==================
+Comment with stars
+==================
+MODULE M; (** doc **) (***) END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (comment)
+    (comment)
+    (identifier)))
+
+==================
+Comment without end
+==================
+MODULE M; END M. (* no (* end *)
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (identifier))
+  (comment))
+
+==================
+Integer before range
+==================
+MODULE M; BEGIN CASE i OF 1..5: END; s := {0..31} END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (body
+      (statement_sequence
+        (case_statement
+          (identifier)
+          (case
+            (range
+              (integer)
+              (integer))))
+        (assignment
+          (identifier)
+          (set
+            (range
+              (integer)
+              (integer))))))
+    (identifier)))
+
+==================
+Real number with point at end
+==================
+MODULE M; CONST R = 1.; END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (const_section
+      (const_declaration
+        (identifier)
+        (real)))
+    (identifier)))
+
+==================
+Comment between tokens
+==================
+MODULE M; BEGIN x(*a*):=(*b*)1(*c*) END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (body
+      (statement_sequence
+        (assignment
+          (identifier)
+          (comment)
+          (comment)
+          (integer))))
+    (comment)
+    (identifier)))
+
+==================
+Identifiers that start with keywords
+==================
+MODULE M; VAR IFx, ENDING, end, Module: INTEGER; END M.
+
+---
+
+(source_file
+  (module
+    (identifier)
+    (var_section
+      (var_declaration
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (type_name
+          (identifier))))
+    (identifier)))
