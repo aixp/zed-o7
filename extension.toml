@@ -12,7 +12,7 @@ repository = "https://github.com/aixp/zed-o7"
 # `repository = "file:///<path>/zed-oberon"` is permitted (do not commit it).
 [grammars.oberon]
 repository = "https://github.com/aixp/zed-o7"
-rev = "0000000000000000000000000000000000000000"
+rev = "dcd468e66d689c8a2be88eae07c6acae6b97a732"
 path = "tree-sitter-oberon"
 
 [language_servers.o7-language-server]
