@@ -67,7 +67,7 @@
 ((identifier) @function.builtin
   (#any-of? @function.builtin
     "ABS" "ODD" "FLOOR" "FLT" "ORD" "CHR" "LEN" "LSL" "ASR" "ROR" "INC" "DEC" "INCL" "EXCL"
-    "NEW" "ASSERT" "PACK" "UNPK"))
+    "NEW" "ASSERT" "PACK" "UNPK" "CAS"))
 
 ((identifier) @namespace.builtin
   (#eq? @namespace.builtin "SYSTEM"))
