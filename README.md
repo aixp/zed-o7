@@ -41,20 +41,67 @@ This version of the extension does not download the server.
 If the extension `oberon` (another Oberon extension) is installed, uninstall
 it first. It also registers the language `Oberon` for `.Mod` files.
 
+## Project file
+
+The procedures of `SYSTEM` and some predeclared names (`REAL`, `FLT`)
+depend on the target of the compiler. The server thus needs the board of
+each program. Write it in the project file `o7.toml` of `o7c` (the README of
+`o7c` describes the file), in the top directory of the project. One project
+can have programs for different targets:
+
+```toml
+search = ["lib/Micro"]
+
+[[program]]
+name = "blinky"
+root = "blinky/Blinky.Mod"
+board = "nucleo-f446re"
+search = ["lib/Micro", "lib/Micro/hsebyp"]
+
+[[program]]
+name = "blinky-h2"
+root = "blinky-h2/Blinky.Mod"
+board = "esp32h2"
+```
+
+With a project file, Zed needs no settings for the server:
+
+- Each file gets the diagnostics, the completion and the hover text of the
+  target of its program.
+- A file that programs for different targets import shows the diagnostics of
+  each target. A message of only some programs has their names at its end:
+  `... (program blinky-h2, board esp32h2)`.
+- The errors of `o7.toml` show in that file while an Oberon file of the
+  project is open. Save `o7.toml` to apply a change.
+- The project file of a file is the nearest `o7.toml` upward from the file.
+  It is not important which directory Zed has open.
+
+This needs `o7-language-server` 0.2.0 or later.
+
+The Tree-sitter highlighting does not know the target: it shows each
+`SYSTEM.Name` as a procedure of `SYSTEM`, and each predeclared name of each
+target as predeclared. The diagnostics of the server show a name that the
+target does not have.
+
 ## Settings
 
-The server settings `searchPaths` and `target` are described in the README of
-`o7-language-server`. Example (Zed `settings.json`):
+Use the server settings `searchPaths` and `target` for a project without a
+project file. They are described in the README of `o7-language-server`.
+Without a project file the `target` is required: there is no default. A file
+that has a project file does not use these settings. Example (Zed
+`settings.json`, or `.zed/settings.json` in the project):
 
 ```json
 {
   "lsp": {
     "o7-language-server": {
       "initialization_options": {
-        "searchPaths": ["lib/Micro", "lib/Micro/hsebyp"]
+        "searchPaths": ["lib", "lib/Micro", "lib/Micro/hsebyp"],
+        "target": "thumbv7em-m4f"
       },
       "settings": {
-        "searchPaths": ["lib/Micro", "lib/Micro/hsebyp"]
+        "searchPaths": ["lib", "lib/Micro", "lib/Micro/hsebyp"],
+        "target": "thumbv7em-m4f"
       }
     }
   }
