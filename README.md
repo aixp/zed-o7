@@ -44,25 +44,39 @@ it first. It also registers the language `Oberon` for `.Mod` files.
 ## Project file
 
 The procedures of `SYSTEM` and some predeclared names (`REAL`, `FLT`)
-depend on the target of the compiler. The server thus needs the board of
-each program. Write it in the project file `o7.toml` of `o7c` (the README of
-`o7c` describes the file), in the top directory of the project. One project
-can have programs for different targets:
+depend on the target of the compiler. The server thus needs the target of
+each program. Write the description of the MCU of each program (the target,
+the Flash and RAM regions, optional values such as `vectors`) in the
+project file `o7.toml` of `o7c` (the README of `o7c` describes the file), in
+the top directory of the project. One project can have programs for
+different targets:
 
 ```toml
 search = ["lib/Micro"]
 
+# STM32F446RE: 512 KiB Flash, 128 KiB RAM, 113 vectors.
 [[program]]
 name = "blinky"
 root = "blinky/Blinky.Mod"
-board = "nucleo-f446re"
+target = "thumbv7em-m4f"
+flash = [0x0800_0000, 0x8_0000]
+ram = [0x2000_0000, 0x2_0000]
+vectors = 113
 search = ["lib/Micro", "lib/Micro/hsebyp"]
 
+# ESP32-H2: the program is in HP SRAM.
 [[program]]
 name = "blinky-h2"
 root = "blinky-h2/Blinky.Mod"
-board = "esp32h2"
+target = "rv32imac"
+flash = [0x4080_0000, 0x2_0000]
+ram = [0x4082_0000, 0x1_8000]
+soc = "esp32h2"
 ```
+
+The server uses the target and the search directories of each program. It
+also checks the other values of the description of the MCU with the rules
+of the compiler.
 
 With a project file, Zed needs no settings for the server:
 
@@ -70,13 +84,15 @@ With a project file, Zed needs no settings for the server:
   target of its program.
 - A file that programs for different targets import shows the diagnostics of
   each target. A message of only some programs has their names at its end:
-  `... (program blinky-h2, board esp32h2)`.
+  `... (program blinky-h2, target rv32imac)`.
 - The errors of `o7.toml` show in that file while an Oberon file of the
   project is open. Save `o7.toml` to apply a change.
 - The project file of a file is the nearest `o7.toml` upward from the file.
   It is not important which directory Zed has open.
 
-This needs `o7-language-server` 0.2.0 or later.
+This needs `o7-language-server` 0.3.0 or later (a project file with
+`target`, `flash` and `ram`). Version 0.2 of the server accepts only the
+old project file with the key `board`.
 
 The Tree-sitter highlighting does not know the target: it shows each
 `SYSTEM.Name` as a procedure of `SYSTEM`, and each predeclared name of each
